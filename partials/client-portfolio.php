@@ -6,9 +6,9 @@ foreach ($clients as $portfolioClient) {
 ?>
 <section class="portfolio" aria-label="Carteira de clientes" data-portfolio>
   <div class="portfolio-stats">
-    <div><span class="portfolio-stat-icon" aria-hidden="true">♙</span><section><strong><?= (int) $stats['clients'] ?></strong><span>Clientes monitorados</span></section></div>
-    <div><span class="portfolio-stat-icon is-warning" aria-hidden="true">!</span><section><strong><?= $attentionCount ?></strong><span>Precisam de atenção nesta lista</span></section></div>
-    <div><span class="portfolio-stat-icon" aria-hidden="true">▱</span><section><strong><?= (int) $stats['groups'] ?></strong><span>Grupos monitorados</span></section></div>
+    <div><span class="portfolio-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.2a4 4 0 0 1 0 7.6"/></svg></span><section><strong><?= (int) $stats['clients'] ?></strong><span>Clientes monitorados</span></section></div>
+    <div><span class="portfolio-stat-icon is-warning" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></span><section><strong><?= $attentionCount ?></strong><span>Precisam de atenção nesta lista</span></section></div>
+    <div><span class="portfolio-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span><section><strong><?= (int) $stats['groups'] ?></strong><span>Grupos monitorados</span></section></div>
   </div>
   <div class="portfolio-layout">
     <div class="portfolio-table-panel">

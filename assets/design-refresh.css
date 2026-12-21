@@ -249,3 +249,8 @@ html body .portfolio-table .portfolio-select:active {
   border: 0;
   box-shadow: none;
 }
+.portfolio-stat-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
