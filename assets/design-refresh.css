@@ -107,3 +107,94 @@ html body .auth-brand { color: #126782; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Client details have a reading width independent of the portfolio grid. */
+html body .manager-client-grid.manager-client-detail {
+  width: 100%;
+  max-width: 1120px;
+  grid-template-columns: minmax(0, 1fr);
+}
+html body .manager-client-detail > .manager-client-card {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 28px);
+  background: #fff;
+}
+html body .manager-client-detail .manager-client-manager-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-block: 16px;
+}
+html body .manager-client-detail .manager-client-manager-form select {
+  flex: 0 1 320px;
+  width: 320px;
+  min-width: 0;
+  max-width: 100%;
+}
+html body .manager-client-detail :is(.manager-ad-test-send, .manager-ads-client-status) {
+  padding: 20px;
+  border: 1px solid #dce4eb;
+  border-radius: 12px;
+  background: #f6f9fb;
+}
+html body .manager-client-detail .manager-ad-test-send p {
+  max-width: 72ch;
+  line-height: 1.6;
+  margin-block: 10px 18px;
+}
+html body .manager-client-detail .manager-ad-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: flex-start;
+  gap: 20px 28px;
+}
+html body .manager-client-detail .manager-ad-test-actions form {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) auto;
+  align-items: end;
+  gap: 8px 12px;
+  width: auto;
+  max-width: 100%;
+}
+html body .manager-client-detail .manager-ad-test-actions form:first-child {
+  display: block;
+  flex: 0 0 auto;
+}
+html body .manager-client-detail .manager-ad-test-actions label { grid-column: 1 / -1; }
+html body .manager-client-detail .manager-ads-client-status form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+html body .manager-client-detail .manager-ads-client-status select {
+  width: 260px;
+  max-width: 100%;
+  flex: 0 1 260px;
+}
+html body .manager-client-detail :is(.manager-ad-test-actions, .manager-ads-client-status, .manager-client-manager-form, .manager-ad-schedule-editor, .manager-ad-accounts-editor) button {
+  width: auto;
+  min-height: 40px;
+  justify-self: start;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  white-space: normal;
+  box-shadow: none;
+}
+html body .manager-client-detail button.manager-ad-test-toggle {
+  color: #365365;
+  background: #fff;
+  border-color: #bdccd8;
+}
+html body .manager-client-detail .manager-ad-schedule-editor form { max-width: 600px; }
+html body .manager-client-detail .manager-client-operations { margin-top: 12px; padding: 16px; }
+@media (max-width: 600px) {
+  html body .manager-client-detail .manager-ad-test-actions { align-items: start; }
+  html body .manager-client-detail .manager-ad-test-actions form { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  html body .manager-client-detail .manager-client-manager-form select { flex: 1 1 180px; }
+  html body .manager-client-detail :is(.manager-ad-test-send, .manager-ads-client-status) { padding: 14px; }
+}
