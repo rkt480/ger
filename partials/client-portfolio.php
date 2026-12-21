@@ -17,6 +17,20 @@ foreach ($clients as $portfolioClient) {
         <button type="submit">Buscar</button>
         <select data-portfolio-filter aria-label="Filtrar status"><option value="all">Todos os status</option><option value="normal">Normal</option><option value="attention">Atenção</option><option value="critical">Crítico</option></select>
       </form>
+      <div class="portfolio-bulk-bar">
+        <details class="portfolio-bulk-picker">
+          <summary>Selecionar clientes</summary>
+          <div class="portfolio-bulk-popover">
+            <label><input type="checkbox" data-select-all /> Selecionar todos da lista</label>
+            <div class="portfolio-bulk-options">
+              <?php foreach ($clients as $pc): ?><label><input type="checkbox" data-bulk-client="<?= (int) $pc['id'] ?>" /> <?= htmlspecialchars((string) $pc['name']) ?></label><?php endforeach; ?>
+            </div>
+          </div>
+        </details>
+        <span data-bulk-count>Nenhum selecionado</span>
+        <button type="button" data-bulk-resolve disabled>Resolver alertas</button>
+        <span data-bulk-feedback role="status"></span>
+      </div>
       <div class="portfolio-scroll"><table class="portfolio-table"><thead><tr><th>Cliente</th><th>Gestor</th><th>Status</th><th>Grupos</th><th>Alertas</th><th>Última atividade</th></tr></thead><tbody>
       <?php foreach ($clients as $pc): $pid = (int) $pc['id']; $ps = $clientMonitorStatus($pc); $pl = $ps === 'critical' ? 'Crítico' : ($ps === 'attention' ? 'Atenção' : 'Normal'); ?>
         <tr data-portfolio-row="<?= $pid ?>" data-status="<?= htmlspecialchars($ps) ?>">

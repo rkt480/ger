@@ -199,8 +199,8 @@ $clientMonitorStatus = static function (array $client): string {
     <title><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Monitoramento' ?> | Gerente</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261221-client-list-v2" />
-    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221-portfolio-v7" />
-      <script src="./assets/client-portfolio.js?v=1" defer></script>
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221-portfolio-v8" />
+      <script src="./assets/client-portfolio.js?v=2" defer></script>
   </head>
   <body class="settings-page manager-monitor-page" data-manager-feed-version="<?= htmlspecialchars($managerFeedVersion) ?>" data-manager-user-key="<?= htmlspecialchars($managerUserKey) ?>">
     <div class="app-shell">

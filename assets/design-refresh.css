@@ -261,3 +261,15 @@ html body .portfolio-table .portfolio-select:active {
 .portfolio-group-summary small { margin: 4px 0 8px; font-size: .72rem; }
 .portfolio-group-summary p { font-size: .8rem; line-height: 1.5; }
 .portfolio-alert-list { overflow-wrap: anywhere; }
+.portfolio-table-panel { overflow: visible; }
+.portfolio-bulk-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #dce4eb; }
+.portfolio-bulk-picker { position: relative; }
+.portfolio-bulk-picker summary { list-style: none; cursor: pointer; padding: 8px 12px; border: 1px solid #bdccd8; border-radius: 8px; background: #fff; font-size: .84rem; font-weight: 700; }
+.portfolio-bulk-picker summary::-webkit-details-marker { display: none; }
+.portfolio-bulk-picker summary::after { content: '⌄'; margin-left: 8px; }
+.portfolio-bulk-popover { position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; width: min(290px, 75vw); padding: 12px; background: #fff; border: 1px solid #bdccd8; border-radius: 12px; box-shadow: 0 10px 25px #20334520; }
+.portfolio-bulk-popover label { display: flex; align-items: center; gap: 8px; padding: 7px 4px; font-size: .85rem; cursor: pointer; }
+.portfolio-bulk-popover input { width: 16px; height: 16px; accent-color: #126782; }
+.portfolio-bulk-options { max-height: 230px; overflow: auto; border-top: 1px solid #dce4eb; }
+.portfolio-bulk-bar :is([data-bulk-count], [data-bulk-feedback]) { font-size: .8rem; color: #536779; }
+.portfolio-bulk-bar button { font-size: .82rem; padding: 8px 12px; }
