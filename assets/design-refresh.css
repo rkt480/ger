@@ -254,3 +254,10 @@ html body .portfolio-table .portfolio-select:active {
   width: 23px;
   height: 23px;
 }
+.portfolio-group-list { display: grid; gap: 8px; margin-top: 8px; }
+.portfolio-group-summary { border: 1px solid #dce4eb; border-radius: 9px; padding: 10px; background: #f6f9fb; overflow-wrap: anywhere; }
+.portfolio-group-summary a { color: #126782; font-size: .88rem; font-weight: 700; }
+.portfolio-group-summary a:hover { text-decoration: underline; }
+.portfolio-group-summary small { margin: 4px 0 8px; font-size: .72rem; }
+.portfolio-group-summary p { font-size: .8rem; line-height: 1.5; }
+.portfolio-alert-list { overflow-wrap: anywhere; }

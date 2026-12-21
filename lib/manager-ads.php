@@ -1400,8 +1400,7 @@ function crm_manager_ads_read_dashboard(PDO $pdo): array
          LEFT JOIN crm_users manager ON manager.id = a.assigned_user_id
          WHERE a.alert_type = "ai_campaign_status"
            AND a.status IN ("open", "acknowledged", "in_progress")
-         ORDER BY FIELD(a.severity, "critical", "high", "medium", "low"), a.created_at DESC
-         LIMIT 50'
+         ORDER BY FIELD(a.severity, "critical", "high", "medium", "low"), a.created_at DESC'
     )->fetchAll(PDO::FETCH_ASSOC);
     $reports = $pdo->query(
         'SELECT r.id, r.client_id, r.date_from, r.date_to, r.report_summary, r.highlights_json,

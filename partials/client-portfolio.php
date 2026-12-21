@@ -34,15 +34,40 @@ foreach ($clients as $portfolioClient) {
         <div data-client-preview="<?= $pid ?>" hidden>
           <div class="portfolio-preview-head"><span class="portfolio-avatar"><?= htmlspecialchars($initials((string) $pc['name'])) ?></span><div><h3><?= htmlspecialchars((string) $pc['name']) ?></h3><span class="portfolio-status is-<?= htmlspecialchars($ps) ?>"><?= $ps === 'critical' ? 'Crítico' : ($ps === 'attention' ? 'Atenção' : 'Normal') ?></span></div></div>
           <div class="portfolio-preview-metrics"><div><small>Gestor</small><strong><?= htmlspecialchars(trim((string) ($pc['manager_name'] ?? '')) ?: 'Não definido') ?></strong></div><div><small>Alertas</small><strong><?= (int) ($pc['open_alerts'] ?? 0) ?></strong></div></div>
-          <?php $previewAlerts = array_slice($campaignAlertsByClient[$pid] ?? [], 0, 3); ?>
+          <?php $previewAlerts = $campaignAlertsByClient[$pid] ?? []; ?>
           <?php if ($previewAlerts !== []): ?>
             <h4>Alertas de campanha</h4>
             <ul class="portfolio-alert-list">
               <?php foreach ($previewAlerts as $pa): ?><li><?= htmlspecialchars((string) ($pa['title'] ?? 'Alerta de campanha')) ?></li><?php endforeach; ?>
             </ul>
+          <?php else: ?>
+            <h4>Alertas de campanha</h4>
+            <p>Nenhum alerta ativo de campanha disponível.</p>
           <?php endif; ?>
           <h4>Atividade recente</h4><p><?= htmlspecialchars($formatDate($pc['last_message_at'] ?? '')) ?></p>
-          <h4>Grupos monitorados</h4><p><?= (int) ($pc['group_count'] ?? 0) ?> grupos vinculados</p>
+          <h4>Grupos monitorados</h4>
+          <?php $previewGroups = $groupsByClient[$pid] ?? []; ?>
+          <?php if ($previewGroups === []): ?>
+            <p>Nenhum grupo vinculado.</p>
+          <?php else: ?>
+            <div class="portfolio-group-list">
+              <?php foreach ($previewGroups as $pg): ?>
+                <?php $groupSummary = trim((string) ($pg['latest_ai_summary'] ?? '')); ?>
+                <article class="portfolio-group-summary">
+                  <a href="manager-group.php?id=<?= (int) $pg['id'] ?>"><?= htmlspecialchars((string) $pg['name']) ?></a>
+                  <small><?= (int) ($pg['open_alerts'] ?? 0) ?> alertas · <?= htmlspecialchars($formatDate($pg['last_message_at'] ?? '')) ?></small>
+                  <?php if ($groupSummary !== ''): ?>
+                    <p><?= htmlspecialchars($shortText($groupSummary)) ?></p>
+                  <?php else: ?>
+                    <p>Sem resumo de IA disponível.</p>
+                    <?php if (trim((string) ($pg['last_message_preview'] ?? '')) !== ''): ?>
+                      <p>Última mensagem: <?= htmlspecialchars($shortText($pg['last_message_preview'])) ?></p>
+                    <?php endif; ?>
+                  <?php endif; ?>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
           <a class="portfolio-open" href="manager-client.php?id=<?= $pid ?>">Abrir cliente</a>
         </div>
       <?php endforeach; ?>
