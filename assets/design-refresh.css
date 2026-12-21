@@ -241,3 +241,11 @@ html body .manager-client-detail .manager-client-operations { margin-top: 12px; 
 @media (max-width: 600px) { .portfolio-stats { grid-template-columns: 1fr; gap: 8px; } .portfolio-stats > div { padding: 12px; } }
 .portfolio-alert-list { padding-left: 18px; color: #536779; font-size: .85rem; }
 .portfolio-alert-list li { margin-block: 8px; }
+
+html body .portfolio-table .portfolio-select,
+html body .portfolio-table .portfolio-select:hover,
+html body .portfolio-table .portfolio-select:active {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
