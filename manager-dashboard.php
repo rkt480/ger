@@ -199,7 +199,8 @@ $clientMonitorStatus = static function (array $client): string {
     <title><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Monitoramento' ?> | Gerente</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261221-client-list-v2" />
-    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221-client-detail-v2" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221-portfolio-v4" />
+      <script src="./assets/client-portfolio.js?v=1" defer></script>
   </head>
   <body class="settings-page manager-monitor-page" data-manager-feed-version="<?= htmlspecialchars($managerFeedVersion) ?>" data-manager-user-key="<?= htmlspecialchars($managerUserKey) ?>">
     <div class="app-shell">
@@ -210,8 +211,8 @@ $clientMonitorStatus = static function (array $client): string {
         <header class="app-header manager-page-header">
           <div>
             <p class="eyebrow">Central de operações</p>
-            <h1><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Clientes monitorados' ?></h1>
-            <p class="page-intro">Acompanhe a atividade dos grupos e encontre rapidamente o que precisa da atenção do gestor.</p>
+            <h1><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Carteira de clientes' ?></h1>
+            <p class="page-intro">Acompanhe a saúde de cada operação.</p>
           </div>
           <nav>
             <?php if ($isClientPage): ?><a href="manager-dashboard.php">Voltar à carteira</a><?php else: ?>
@@ -230,7 +231,7 @@ $clientMonitorStatus = static function (array $client): string {
           <?php endif; ?>
 
           <?php if (!$isClientPage): ?>
-          <section class="manager-hero manager-hero-compact" aria-label="Resumo do monitoramento">
+          <div class="portfolio-legacy" hidden><section class="manager-hero manager-hero-compact" aria-label="Resumo do monitoramento">
             <div class="manager-hero-copy">
               <div class="manager-greeting"><span class="manager-live-dot" aria-hidden="true"></span> <span data-manager-greeting-label>Bom dia</span>, <?= htmlspecialchars($currentUserName) ?> <span class="manager-wave" aria-hidden="true">✦</span></div>
               <div class="manager-clock" aria-live="polite"><strong data-manager-clock>--:--</strong><span>BRT</span></div>
@@ -262,6 +263,8 @@ $clientMonitorStatus = static function (array $client): string {
             </div>
           </section>
 
+          </div>
+          <?php require __DIR__ . '/partials/client-portfolio.php'; ?>
           <section class="manager-team-activity-section" aria-label="Acompanhamento mensal da equipe">
             <header class="settings-group-header">
               <div>
@@ -360,6 +363,7 @@ $clientMonitorStatus = static function (array $client): string {
           </section>
 
           <?php endif; ?>
+          <?php if ($isClientPage): ?>
           <section class="manager-client-section">
             <header class="settings-group-header">
               <div>
@@ -685,6 +689,7 @@ $clientMonitorStatus = static function (array $client): string {
             <?php endif; ?>
           </section>
 
+          <?php endif; ?>
           <?php if (!$isClientPage): ?>
           <section class="manager-unassigned-section">
             <header class="settings-group-header">
