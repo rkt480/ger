@@ -8686,42 +8686,6 @@ html[data-theme="light"] .manager-delivery-card strong {
   line-height: 1.45;
 }
 
-.manager-client-grid[data-view-mode="list"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.manager-client-grid[data-view-mode="list"] .manager-client-card {
-  display: grid;
-  grid-template-columns: minmax(210px, 0.75fr) minmax(0, 1.25fr);
-  column-gap: 20px;
-  align-items: start;
-}
-
-.manager-client-grid[data-view-mode="list"] .manager-client-card-header,
-.manager-client-grid[data-view-mode="list"] .manager-client-kpis,
-.manager-client-grid[data-view-mode="list"] .manager-client-manager-form,
-.manager-client-grid[data-view-mode="list"] .manager-ad-account-editor,
-.manager-client-grid[data-view-mode="list"] .manager-ad-schedule-editor,
-.manager-client-grid[data-view-mode="list"] .manager-ads-client-status {
-  grid-column: 1;
-}
-
-.manager-client-grid[data-view-mode="list"] .manager-client-operations {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  min-height: 100%;
-  padding-left: 20px;
-  border-left: 1px solid rgba(154, 169, 197, 0.1);
-}
-
-.manager-client-grid[data-view-mode="list"] .manager-client-kpis {
-  margin-top: 14px;
-}
-
-.manager-client-grid[data-view-mode="list"] .manager-client-manager-form {
-  margin-bottom: 0;
-}
-
 .manager-card-label {
   margin-bottom: 8px;
   color: #76849a;
@@ -9545,16 +9509,6 @@ html[data-theme="light"] .manager-delivery-card strong {
   .manager-section-actions {
     align-items: flex-end;
     flex-direction: column;
-  }
-
-  .manager-client-grid[data-view-mode="list"] .manager-client-card {
-    display: block;
-  }
-
-  .manager-client-grid[data-view-mode="list"] .manager-client-operations {
-    min-height: 0;
-    padding-left: 0;
-    border-left: 0;
   }
 
   .manager-client-manager-form {
@@ -12482,4 +12436,32 @@ html[data-theme="light"] body:not(.auth-page) .manager-alert-item header span {
     min-width: 40px;
     max-width: 40px;
   }
+}
+
+/* Compact client list; detailed controls remain in cards and the client page. */
+.manager-client-list-row { display: none; }
+.manager-client-grid[data-view-mode="list"],
+.manager-client-grid.manager-client-detail { grid-template-columns: minmax(0, 1fr); }
+.manager-client-grid[data-view-mode="list"] .manager-client-card { display: none; }
+.manager-client-grid[data-view-mode="list"] .manager-client-list-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.2fr) minmax(140px, 1.5fr) 65px minmax(110px, 1fr) minmax(120px, 1fr) 36px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--border-color, #76849a33);
+  border-radius: 12px;
+}
+.manager-client-list-row > div { min-width: 0; }
+.manager-client-list-row small { display: block; color: #76849a; font-size: .68rem; margin-bottom: 4px; }
+.manager-client-list-row span, .manager-client-name-link { font-size: .85rem; overflow-wrap: anywhere; }
+.manager-client-name-link { color: inherit; font-weight: 700; text-decoration: none; }
+.manager-client-name-link:hover { text-decoration: underline; }
+.manager-client-list-row .manager-client-menu { position: relative; margin: 0; }
+@media (max-width: 900px) {
+  .manager-client-grid[data-view-mode="list"] .manager-client-list-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+    gap: 12px;
+  }
+  .manager-client-list-row .manager-client-menu { grid-column: 3; grid-row: 1; }
 }

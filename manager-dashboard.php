@@ -13,6 +13,7 @@ crm_manager_ads_ensure_schema($pdo);
 $currentUser = crm_current_user();
 $currentUserName = trim((string) ($currentUser['name'] ?? $currentUser['username'] ?? 'gestor'));
 $currentUserName = $currentUserName !== '' ? $currentUserName : 'gestor';
+$isClientPage = defined('MANAGER_CLIENT_PAGE') && MANAGER_CLIENT_PAGE;
 $search = trim((string) ($_GET['q'] ?? ''));
 $monitor = crm_manager_monitor_read_dashboard($pdo, $search);
 $adsMonitor = crm_manager_ads_read_dashboard($pdo);
@@ -24,6 +25,21 @@ foreach ($comparisonRows as $comparisonRow) {
     if (!isset($comparisonsByClient[$id])) $comparisonsByClient[$id] = json_decode((string) $comparisonRow['comparison_json'], true);
 }
 $clients = $monitor['clients'];
+$selectedClient = null;
+if ($isClientPage) {
+    $requestedClientId = (int) ($_GET['id'] ?? 0);
+    foreach ($clients as $candidate) {
+        if ((int) $candidate['id'] === $requestedClientId) {
+            $selectedClient = $candidate;
+            break;
+        }
+    }
+    if ($selectedClient === null) {
+        http_response_code(404);
+        exit('Cliente não encontrado.');
+    }
+    $clients = [$selectedClient];
+}
 $groups = $monitor['groups'];
 $stats = $monitor['stats'];
 $unassignedGroups = $monitor['unassigned_groups'];
@@ -180,9 +196,9 @@ $clientMonitorStatus = static function (array $client): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="<?= htmlspecialchars(crm_csrf_token()) ?>" />
     <meta name="theme-color" content="#070a10" />
-    <title>Monitoramento | Gerente</title>
+    <title><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Monitoramento' ?> | Gerente</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
-    <link rel="stylesheet" href="./assets/crm.css?v=20261122-sidebar-compact-v2" />
+    <link rel="stylesheet" href="./assets/crm.css?v=20261221-client-list-v1" />
   </head>
   <body class="settings-page manager-monitor-page" data-manager-feed-version="<?= htmlspecialchars($managerFeedVersion) ?>" data-manager-user-key="<?= htmlspecialchars($managerUserKey) ?>">
     <div class="app-shell">
@@ -193,13 +209,15 @@ $clientMonitorStatus = static function (array $client): string {
         <header class="app-header manager-page-header">
           <div>
             <p class="eyebrow">Central de operações</p>
-            <h1>Clientes monitorados</h1>
+            <h1><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Clientes monitorados' ?></h1>
             <p class="page-intro">Acompanhe a atividade dos grupos e encontre rapidamente o que precisa da atenção do gestor.</p>
           </div>
           <nav>
+            <?php if ($isClientPage): ?><a href="manager-dashboard.php">Voltar à carteira</a><?php else: ?>
             <button type="button" data-open-dialog="manager-client">Novo cliente</button>
             <?php if ($isAdmin): ?><a href="commercial.php?tab=usuarios&role=gestor">Cadastrar gestor</a><?php endif; ?>
             <a href="manager-dashboard.php">Atualizar</a>
+            <?php endif; ?>
           </nav>
         </header>
 
@@ -210,6 +228,7 @@ $clientMonitorStatus = static function (array $client): string {
             <div class="alert error-message"><?= htmlspecialchars($errorMessages[$error]) ?></div>
           <?php endif; ?>
 
+          <?php if (!$isClientPage): ?>
           <section class="manager-hero manager-hero-compact" aria-label="Resumo do monitoramento">
             <div class="manager-hero-copy">
               <div class="manager-greeting"><span class="manager-live-dot" aria-hidden="true"></span> <span data-manager-greeting-label>Bom dia</span>, <?= htmlspecialchars($currentUserName) ?> <span class="manager-wave" aria-hidden="true">✦</span></div>
@@ -339,12 +358,14 @@ $clientMonitorStatus = static function (array $client): string {
             <?php endif; ?>
           </section>
 
+          <?php endif; ?>
           <section class="manager-client-section">
             <header class="settings-group-header">
               <div>
                 <p class="eyebrow">Visão por cliente</p>
-                <h2>Carteira monitorada</h2>
+                <h2><?= $isClientPage ? 'Detalhes e configurações' : 'Carteira monitorada' ?></h2>
               </div>
+              <?php if (!$isClientPage): ?>
               <div class="manager-section-actions">
                 <span class="manager-section-count"><?= count($clients) ?> cliente<?= count($clients) === 1 ? '' : 's' ?></span>
                 <div class="manager-view-toggle" role="group" aria-label="Formato da carteira">
@@ -352,6 +373,7 @@ $clientMonitorStatus = static function (array $client): string {
                   <button type="button" data-manager-client-view="list" aria-pressed="false" title="Visualizar em lista">Lista</button>
                 </div>
               </div>
+              <?php endif; ?>
             </header>
 
             <?php if (count($clients) === 0): ?>
@@ -364,7 +386,7 @@ $clientMonitorStatus = static function (array $client): string {
                 <button type="button" data-open-dialog="manager-client">Cadastrar primeiro cliente</button>
               </article>
             <?php else: ?>
-              <div class="manager-client-grid" data-manager-client-grid data-view-mode="cards">
+              <div class="manager-client-grid <?= $isClientPage ? 'manager-client-detail' : '' ?>" data-manager-client-grid data-view-mode="cards">
                 <?php foreach ($clients as $client): ?>
                   <?php
                     $clientId = (int) ($client['id'] ?? 0);
@@ -375,6 +397,16 @@ $clientMonitorStatus = static function (array $client): string {
                     $clientSync = $syncByClient[$clientId] ?? null;
                     $clientDelivery = $adsDeliveries[$clientId] ?? null;
                   ?>
+                  <?php if (!$isClientPage): ?>
+                  <article class="manager-client-list-row">
+                    <div><small>Cliente</small><a class="manager-client-name-link" href="manager-client.php?id=<?= $clientId ?>"><?= htmlspecialchars((string) $client['name']) ?></a></div>
+                    <div class="manager-client-list-groups"><small>Grupos</small><span><?= htmlspecialchars($clientGroups === [] ? 'Nenhum grupo vinculado' : implode(', ', array_column($clientGroups, 'name'))) ?></span></div>
+                    <div><small>Alertas</small><span><?= (int) ($client['open_alerts'] ?? 0) ?></span></div>
+                    <div><small>Última atividade</small><span><?= htmlspecialchars($formatDate($client['last_message_at'] ?? '')) ?></span></div>
+                    <div><small>Gestor responsável</small><span><?= htmlspecialchars(trim((string) ($client['manager_name'] ?? '')) ?: 'Não definido') ?></span></div>
+                    <?php require __DIR__ . '/partials/manager-client-menu.php'; ?>
+                  </article>
+                  <?php endif; ?>
                   <article class="manager-client-card is-<?= htmlspecialchars($clientStatus) ?>">
                     <header class="manager-client-card-header">
                       <div class="manager-client-avatar" aria-hidden="true"><?= htmlspecialchars($initials((string) $client['name'])) ?></div>
@@ -383,16 +415,7 @@ $clientMonitorStatus = static function (array $client): string {
                         <h3><?= htmlspecialchars((string) $client['name']) ?></h3>
                         <span class="manager-client-manager">Gestor: <?= htmlspecialchars(trim((string) ($client['manager_name'] ?? '')) ?: 'Não definido') ?></span>
                       </div>
-                      <?php if ($isAdmin): ?>
-                        <details class="manager-client-menu">
-                          <summary aria-label="Opções da carteira <?= htmlspecialchars((string) $client['name']) ?>" title="Opções da carteira">•••</summary>
-                          <form method="post" action="delete-manager-client.php" onsubmit="return confirm('Excluir esta carteira? Os grupos serão desvinculados e os históricos preservados.');">
-                            <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
-                            <input type="hidden" name="client_id" value="<?= $clientId ?>" />
-                            <button type="submit" class="danger"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg><span>Excluir carteira</span></button>
-                          </form>
-                        </details>
-                      <?php endif; ?>
+                      <?php require __DIR__ . '/partials/manager-client-menu.php'; ?>
                     </header>
                     <div class="manager-client-kpis">
                       <div><strong><?= (int) ($client['group_count'] ?? 0) ?></strong><span>grupos</span></div>
@@ -661,6 +684,7 @@ $clientMonitorStatus = static function (array $client): string {
             <?php endif; ?>
           </section>
 
+          <?php if (!$isClientPage): ?>
           <section class="manager-unassigned-section">
             <header class="settings-group-header">
               <div>
@@ -725,6 +749,7 @@ $clientMonitorStatus = static function (array $client): string {
               </form>
             </div>
           </div>
+          <?php endif; ?>
         </main>
       </div>
     </div>
