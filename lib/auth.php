@@ -97,6 +97,17 @@ function crm_require_login(): void
         exit;
     }
 
+    if (($currentUser['role'] ?? '') === 'trafego') {
+        $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+        if (!in_array($script, ['manager-dashboard.php', 'manager-client.php', 'login.php', 'logout.php'], true)) {
+            if (crm_request_expects_json()) {
+                crm_forbid('Acesso restrito ao monitoramento.');
+            }
+            header('Location: manager-dashboard.php');
+            exit;
+        }
+    }
+
     if (!crm_user_access_is_allowed($currentUser)) {
         crm_logout();
 

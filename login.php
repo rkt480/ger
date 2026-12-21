@@ -8,7 +8,7 @@ crm_send_security_headers();
 
 if (crm_is_logged_in()) {
     crm_require_login();
-    header('Location: index.php');
+    header('Location: ' . (crm_current_user_role() === 'trafego' ? 'manager-dashboard.php' : 'index.php'));
     exit;
 }
 
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
     } elseif (crm_attempt_login($user, $password)) {
         crm_clear_login_failures($user);
-        header('Location: index.php');
+        header('Location: ' . (crm_current_user_role() === 'trafego' ? 'manager-dashboard.php' : 'index.php'));
         exit;
     } else {
         $blockedMessage = crm_login_blocked_message();

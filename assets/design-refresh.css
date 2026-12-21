@@ -273,3 +273,9 @@ html body .portfolio-table .portfolio-select:active {
 .portfolio-bulk-options { max-height: 230px; overflow: auto; border-top: 1px solid #dce4eb; }
 .portfolio-bulk-bar :is([data-bulk-count], [data-bulk-feedback]) { font-size: .8rem; color: #536779; }
 .portfolio-bulk-bar button { font-size: .82rem; padding: 8px 12px; }
+.traffic-monitor { max-width: 1200px; margin: auto; padding: 24px; }
+.traffic-client-list { display: grid; gap: 16px; }
+.traffic-client { padding: 20px; }
+.traffic-client header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.traffic-client header .portfolio-open { margin: 0; }
+.traffic-client details { padding: 10px; border-bottom: 1px solid #dce4eb; }

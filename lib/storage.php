@@ -993,6 +993,7 @@ function crm_user_roles(): array
     return [
         'admin' => 'Administrador',
         'gestor' => 'Gestor comercial',
+        'trafego' => 'Gestor de tráfego',
         'vendedor' => 'Vendedor',
     ];
 }
@@ -1715,7 +1716,7 @@ function crm_save_user(array $payload): array
     $password = (string) ($payload['password'] ?? '');
     $role = crm_normalize_user_role((string) ($payload['role'] ?? 'vendedor'));
     $active = !empty($payload['active']) ? 1 : 0;
-    $participates = !empty($payload['participates_in_rotation']) ? 1 : 0;
+    $participates = $role !== 'trafego' && !empty($payload['participates_in_rotation']) ? 1 : 0;
     $weight = max(1, min(10, (int) ($payload['rotation_weight'] ?? 1)));
     $accessScheduleEnabled = !empty($payload['access_schedule_enabled']) ? 1 : 0;
     $accessStartTime = crm_normalize_user_access_time((string) ($payload['access_start_time'] ?? ''), '09:00:00');

@@ -237,7 +237,7 @@ $overdueLeads = crm_read_sla_overdue_leads(20);
                         <span>Permitir acesso no domingo</span>
                       </label>
                     </div>
-                    <p class="commercial-help">Aplicado somente ao perfil Vendedor. Nos dias permitidos, o acesso segue o horário definido acima. Com a pausa do SLA ativa, esse mesmo calendário controla quando a inatividade pode ser cobrada.</p>
+                    <p class="commercial-help">Aplicado somente ao perfil Vendedor. O gestor de tráfego acessa apenas o monitoramento dos clientes atribuídos. Nos dias permitidos, o acesso segue o horário definido acima. Com a pausa do SLA ativa, esse mesmo calendário controla quando a inatividade pode ser cobrada.</p>
                   </div>
                   <button class="integration-save" type="submit">
                     <span aria-hidden="true">✓</span>
@@ -344,7 +344,7 @@ $overdueLeads = crm_read_sla_overdue_leads(20);
                                 <span>Permitir acesso no domingo</span>
                               </label>
                             </div>
-                            <p class="commercial-help">Aplicado somente ao perfil Vendedor. Nos dias permitidos, o acesso segue o horário definido acima. Com a pausa do SLA ativa, esse mesmo calendário controla quando a inatividade pode ser cobrada.</p>
+                            <p class="commercial-help">Aplicado somente ao perfil Vendedor. O gestor de tráfego acessa apenas o monitoramento dos clientes atribuídos. Nos dias permitidos, o acesso segue o horário definido acima. Com a pausa do SLA ativa, esse mesmo calendário controla quando a inatividade pode ser cobrada.</p>
                           </div>
                           <button class="integration-save" type="submit">
                             <span aria-hidden="true">✓</span>

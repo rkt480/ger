@@ -6,6 +6,11 @@ require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/storage.php';
 require_once __DIR__ . '/lib/manager-ads-comparison.php';
 
+crm_require_login();
+if (crm_current_user_role() === 'trafego') {
+    require __DIR__ . '/partials/traffic-monitor.php';
+    exit;
+}
 crm_require_sales_manager();
 
 $pdo = crm_db();

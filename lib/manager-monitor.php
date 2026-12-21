@@ -1309,7 +1309,7 @@ function crm_manager_monitor_read_active_managers(PDO $pdo): array
     $query = $pdo->query(
         'SELECT id, name, username
          FROM crm_users
-         WHERE active = 1 AND role = "gestor"
+         WHERE active = 1 AND role IN ("gestor", "trafego")
          ORDER BY name ASC, username ASC'
     );
 
@@ -1488,7 +1488,7 @@ function crm_manager_monitor_validate_manager_id(PDO $pdo, ?int $managerUserId):
     $query = $pdo->prepare(
         'SELECT id
          FROM crm_users
-         WHERE id = :id AND active = 1 AND role = "gestor"
+         WHERE id = :id AND active = 1 AND role IN ("gestor", "trafego")
          LIMIT 1'
     );
     $query->execute(['id' => $managerUserId]);
