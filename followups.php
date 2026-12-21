@@ -55,6 +55,7 @@ function human_delay(int $minutes): string
     <title>Fluxos de Follow-up | CRM</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261122-sidebar-compact-v2" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body class="followups-page">
     <div class="app-shell">

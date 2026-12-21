@@ -1,0 +1,109 @@
+/* Shared visual language for the commercial workspace. */
+:root, html[data-theme="light"] {
+  --bg: #f0f4f7;
+  --surface-solid: #fff;
+  --surface-soft: #f6f8fa;
+  --text: #203345;
+  --muted: #536779;
+  --soft: #617487;
+  --line: #dce4eb;
+  --line-strong: #bdccd8;
+  --blue: #126782;
+  --shadow-soft: 0 3px 12px #20334508;
+}
+html body, html[data-theme="light"] body:not(.auth-page) {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+html body .app-header {
+  padding: 12px 0 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+html body .app-header h1, html body .manager-page-header h1 {
+  color: #203345;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+html body :is(.eyebrow, .integration-kicker, .manager-widget-kicker) {
+  color: #536779;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+html body .crm-sidebar {
+  background: #e4edf2;
+  border-color: #d3e0e8;
+  box-shadow: none;
+}
+html body .crm-sidebar .sidebar-tabs a.active {
+  color: #09556e;
+  background: #fff;
+  border-color: #bad2df;
+  box-shadow: 0 2px 4px #20334508;
+}
+html body .crm-sidebar .sidebar-tabs a.active svg { color: #126782; }
+html body :is(.automation-card, .commercial-block, .manager-card, .manager-detail-card, .manager-alerts-card, .manager-group-card, .support-card, .settings-group, .integration-card, .wa-template-list-card, .wa-template-form-card, .manager-client-card) {
+  border-color: #dce4eb;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #20334505;
+}
+html body :is(.metrics article, .manager-monitor-stats > div) {
+  border-color: #dce4eb;
+  border-radius: 10px;
+  box-shadow: none;
+}
+html body :is(.metrics strong, .manager-monitor-stats strong) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+html body .kanban-column { background: #e8eef3; border-color: #dce4eb; border-radius: 12px; }
+html body :is(.kanban-card, .lead-card) { border-color: #d8e2ea; box-shadow: 0 2px 3px #20334506; border-radius: 9px; }
+html body .kanban-column-header { padding-block: 14px; }
+html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  border-color: #bdccd8;
+  border-radius: 8px;
+  font-family: inherit;
+}
+html body :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid #278baa;
+  outline-offset: 3px;
+}
+html body button[type="submit"]:not(.danger), html body .app-header nav button.is-active {
+  color: #fff;
+  background: #126782;
+  border-color: #126782;
+}
+html body button[type="submit"]:not(.danger):hover { background: #09556e; border-color: #09556e; }
+html body :is(button, .secondary-action) { font-weight: 650; }
+html body button:disabled { opacity: .55; cursor: not-allowed; }
+html body .manager-hero { border: 1px solid #d5e1e9; background: #fff; box-shadow: none; border-radius: 16px; }
+html body .manager-clock strong { color: #203345; font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
+html body .manager-status-widget { background: #edf5f7; border-color: #d3e6ec; }
+html body .manager-client-list-row { background: #fff; border-color: #dce4eb; }
+html body .manager-client-list-row:hover { background: #f6fafc; }
+html body table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+html body th { text-align: left; color: #536779; }
+html body :is(th, td) { border-color: #dce4eb; }
+html body .wa-thread-header, html body .wa-inbox-header { border-bottom-color: #dce4eb; }
+html body .wa-thread { background-color: #edf3f5; }
+html body .wa-composer textarea { border-radius: 12px; }
+html body.auth-page { background: #e4edf2; }
+html body .auth-card { border: 1px solid #cadbe5; border-radius: 20px; box-shadow: 0 18px 55px #20334512; }
+html body .auth-brand { color: #126782; }
+@media (max-width: 760px) {
+  html body .app-header { flex-wrap: wrap; gap: 14px; padding-block: 8px 16px; }
+  html body .app-header nav { flex-wrap: wrap; gap: 8px; }
+  html body .app-header nav :is(a, button) { min-height: 40px; }
+  html body :is(.dashboard-filter-form, .manager-filter-form) { flex-wrap: wrap; max-width: 100%; }
+  html body .auth-card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

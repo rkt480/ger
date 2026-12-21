@@ -36,6 +36,7 @@ if ($received !== []) {
     <title>Cadastro WhatsApp | Gerencial</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261030-ux-contrast-v1" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body>
     <main class="workspace" style="min-height: 100vh; padding: 32px;">

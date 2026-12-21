@@ -98,6 +98,7 @@ $overdueLeads = crm_read_sla_overdue_leads(20);
     <title>Comercial | CRM</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261122-sidebar-compact-v2" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body class="settings-page commercial-page">
     <div class="app-shell">

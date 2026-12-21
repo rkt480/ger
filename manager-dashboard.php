@@ -198,7 +198,8 @@ $clientMonitorStatus = static function (array $client): string {
     <meta name="theme-color" content="#070a10" />
     <title><?= $isClientPage ? htmlspecialchars((string) $selectedClient['name']) : 'Monitoramento' ?> | Gerente</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
-    <link rel="stylesheet" href="./assets/crm.css?v=20261221-client-list-v1" />
+    <link rel="stylesheet" href="./assets/crm.css?v=20261221-client-list-v2" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body class="settings-page manager-monitor-page" data-manager-feed-version="<?= htmlspecialchars($managerFeedVersion) ?>" data-manager-user-key="<?= htmlspecialchars($managerUserKey) ?>">
     <div class="app-shell">
@@ -380,10 +381,10 @@ $clientMonitorStatus = static function (array $client): string {
               <article class="manager-empty-card automation-card">
                 <div class="manager-empty-icon" aria-hidden="true">✦</div>
                 <div>
-                  <h3>Nenhum cliente cadastrado ainda</h3>
-                  <p>Cadastre um cliente e depois vincule a ele os grupos que chegarem pelo webhook do Pilot Status.</p>
+                  <h3><?= $search !== '' ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado ainda' ?></h3>
+                  <p><?= $search !== '' ? 'Tente outro nome de cliente ou grupo, ou limpe a busca.' : 'Cadastre um cliente e depois vincule a ele os grupos que chegarem pelo webhook do Pilot Status.' ?></p>
                 </div>
-                <button type="button" data-open-dialog="manager-client">Cadastrar primeiro cliente</button>
+                <?php if ($search !== ''): ?><a href="manager-dashboard.php">Limpar busca</a><?php else: ?><button type="button" data-open-dialog="manager-client">Cadastrar primeiro cliente</button><?php endif; ?>
               </article>
             <?php else: ?>
               <div class="manager-client-grid <?= $isClientPage ? 'manager-client-detail' : '' ?>" data-manager-client-grid data-view-mode="cards">

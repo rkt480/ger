@@ -48,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261030-ux-contrast-v1" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body class="auth-page">
     <main class="auth-card">

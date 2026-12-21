@@ -17,13 +17,13 @@ $updatedAt = '8 de julho de 2026';
     <style>
         :root {
             color-scheme: light;
-            --background: #f6f7f9;
+            --background: #f0f4f7;
             --surface: #ffffff;
-            --text: #182230;
+            --text: #203345;
             --muted: #5d6878;
             --border: #d9dee7;
-            --accent: #087f5b;
-            --accent-dark: #066849;
+            --accent: #126782;
+            --accent-dark: #09556e;
         }
 
         * {

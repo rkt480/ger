@@ -10069,6 +10069,7 @@ html[data-theme="light"] .manager-client-card,
 html[data-theme="light"] .manager-ai-summary-card,
 html[data-theme="light"] .manager-empty-card,
 html[data-theme="light"] .manager-unassigned-list,
+html[data-theme="light"] .manager-client-list-row,
 html[data-theme="light"] .manager-inline-empty,
 html[data-theme="light"] .manager-conversation-card,
 html[data-theme="light"] .manager-alerts-card {

@@ -1113,12 +1113,20 @@ function crm_manager_monitor_read_dashboard(PDO $pdo, string $search = ''): arra
             GROUP BY client_id
         ) a ON a.client_id = c.id
         WHERE c.active = 1
-          AND (:has_search = 0 OR c.name LIKE :search_name OR c.external_ref LIKE :search_ref)
+          AND (:has_search = 0 OR c.name LIKE :search_name OR c.external_ref LIKE :search_ref
+              OR EXISTS (
+                  SELECT 1 FROM manager_groups matched_group
+                  WHERE matched_group.client_id = c.id AND matched_group.active = 1
+                    AND (matched_group.name LIKE :search_group_name
+                         OR matched_group.external_group_id LIKE :search_group_external)
+              ))
         ORDER BY priority_alerts DESC, critical_alerts DESC, open_alerts DESC, c.name ASC';
     $clientQuery = $pdo->prepare($clientSql);
     $clientQuery->bindValue(':has_search', $hasSearch ? 1 : 0, PDO::PARAM_INT);
     $clientQuery->bindValue(':search_name', $searchLike, PDO::PARAM_STR);
     $clientQuery->bindValue(':search_ref', $searchLike, PDO::PARAM_STR);
+    $clientQuery->bindValue(':search_group_name', $searchLike, PDO::PARAM_STR);
+    $clientQuery->bindValue(':search_group_external', $searchLike, PDO::PARAM_STR);
     $clientQuery->execute();
     $clients = $clientQuery->fetchAll(PDO::FETCH_ASSOC);
 
@@ -1210,6 +1218,7 @@ function crm_manager_monitor_read_dashboard(PDO $pdo, string $search = ''): arra
               :has_search = 0
               OR g.name LIKE :search_group
               OR c.name LIKE :search_client
+              OR c.external_ref LIKE :search_client_ref
               OR g.external_group_id LIKE :search_external
           )
         ORDER BY priority_alerts DESC, critical_alerts DESC, open_alerts DESC, COALESCE(g.last_message_at, g.created_at) DESC, g.name ASC';
@@ -1218,6 +1227,7 @@ function crm_manager_monitor_read_dashboard(PDO $pdo, string $search = ''): arra
     $groupQuery->bindValue(':search_group', $searchLike, PDO::PARAM_STR);
     $groupQuery->bindValue(':search_client', $searchLike, PDO::PARAM_STR);
     $groupQuery->bindValue(':search_external', $searchLike, PDO::PARAM_STR);
+    $groupQuery->bindValue(':search_client_ref', $searchLike, PDO::PARAM_STR);
     $groupQuery->execute();
     $groups = $groupQuery->fetchAll(PDO::FETCH_ASSOC);
 

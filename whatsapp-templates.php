@@ -83,6 +83,7 @@ $bodyVariables = crm_whatsapp_template_variables((string) ($currentTemplate['bod
     <title>Templates WhatsApp | CRM</title>
     <script src="./assets/theme.js?v=20261030-clean-layout-v1"></script>
     <link rel="stylesheet" href="./assets/crm.css?v=20261122-sidebar-compact-v2" />
+    <link rel="stylesheet" href="./assets/design-refresh.css?v=20261221" />
   </head>
   <body class="wa-templates-page">
     <div class="app-shell">
