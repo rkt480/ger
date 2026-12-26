@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/storage.php';
+require_once __DIR__ . '/lib/manager-client-navigation.php';
 
 crm_require_admin();
 
@@ -27,12 +28,12 @@ try {
         is_scalar($metaAccountIds) ? (string) $metaAccountIds : '',
         is_scalar($googleCustomerIds) ? (string) $googleCustomerIds : ''
     );
-    header('Location: manager-dashboard.php?saved=ad_accounts');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'ad_accounts', 'saved'));
 } catch (InvalidArgumentException $error) {
-    header('Location: manager-dashboard.php?error=invalid_ad_accounts');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'invalid_ad_accounts', 'error'));
 } catch (Throwable $error) {
     error_log('Erro ao salvar as contas de anúncios do cliente: ' . $error->getMessage());
-    header('Location: manager-dashboard.php?error=save_ad_accounts');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'save_ad_accounts', 'error'));
 }
 
 exit;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/storage.php';
+require_once __DIR__ . '/lib/manager-client-navigation.php';
 
 crm_require_admin();
 
@@ -21,12 +22,12 @@ $managerUserId = is_int($managerUserId) && $managerUserId > 0 ? $managerUserId :
 
 try {
     crm_manager_monitor_assign_client_to_manager(crm_db(), $clientId, $managerUserId);
-    header('Location: manager-dashboard.php?saved=manager');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'manager', 'saved'));
 } catch (InvalidArgumentException $error) {
-    header('Location: manager-dashboard.php?error=' . ($clientId > 0 ? 'invalid_manager' : 'invalid_client'));
+    header('Location: ' . crm_manager_client_return_url($clientId, $clientId > 0 ? 'invalid_manager' : 'invalid_client', 'error'));
 } catch (Throwable $error) {
     error_log('Erro ao vincular gestor ao cliente do monitor: ' . $error->getMessage());
-    header('Location: manager-dashboard.php?error=assign_manager');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'assign_manager', 'error'));
 }
 
 exit;

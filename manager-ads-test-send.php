@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/storage.php';
 require_once __DIR__ . '/lib/manager-ads-comparison.php';
+require_once __DIR__ . '/lib/manager-client-navigation.php';
 
 crm_require_admin();
 
@@ -62,5 +63,5 @@ try {
 }
 
 $_SESSION['manager_ads_test_feedback'] = ['client_id' => $clientId, 'status' => $status, 'detail' => $detail];
-header('Location: manager-dashboard.php?ads_test=' . $status . '&client_id=' . $clientId . '#manager-campaign-reports');
+header('Location: ' . crm_manager_client_return_url($clientId, $status, 'ads_test') . '#manager-campaign-reports');
 exit;

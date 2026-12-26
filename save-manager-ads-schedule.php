@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/storage.php';
 require_once __DIR__ . '/lib/manager-ads.php';
+require_once __DIR__ . '/lib/manager-client-navigation.php';
 
 crm_require_admin();
 
@@ -62,12 +63,12 @@ try {
         'updated_at' => date('Y-m-d H:i:s'),
         'id' => $clientId,
     ]);
-    header('Location: manager-dashboard.php?saved=ads_schedule');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'ads_schedule', 'saved'));
 } catch (InvalidArgumentException $error) {
-    header('Location: manager-dashboard.php?error=invalid_ads_schedule');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'invalid_ads_schedule', 'error'));
 } catch (Throwable $error) {
     error_log('Erro ao salvar a programação de relatório de anúncios: ' . $error->getMessage());
-    header('Location: manager-dashboard.php?error=save_ads_schedule');
+    header('Location: ' . crm_manager_client_return_url($clientId, 'save_ads_schedule', 'error'));
 }
 
 exit;

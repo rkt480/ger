@@ -19,6 +19,7 @@ $currentUser = crm_current_user();
 $currentUserName = trim((string) ($currentUser['name'] ?? $currentUser['username'] ?? 'gestor'));
 $currentUserName = $currentUserName !== '' ? $currentUserName : 'gestor';
 $isClientPage = defined('MANAGER_CLIENT_PAGE') && MANAGER_CLIENT_PAGE;
+$openClientPanel = is_scalar($_GET['open_panel'] ?? null) ? (string) $_GET['open_panel'] : '';
 $search = trim((string) ($_GET['q'] ?? ''));
 $monitor = crm_manager_monitor_read_dashboard($pdo, $search);
 $adsMonitor = crm_manager_ads_read_dashboard($pdo);
@@ -436,6 +437,7 @@ $clientMonitorStatus = static function (array $client): string {
                       <form class="manager-client-manager-form" method="post" action="assign-manager-client.php">
                         <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                         <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                        <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="manager" /><?php endif; ?>
                         <label for="manager-client-owner-<?= $clientId ?>">Gestor responsável</label>
                         <select id="manager-client-owner-<?= $clientId ?>" name="manager_user_id">
                           <option value="">Sem gestor definido</option>
@@ -445,7 +447,7 @@ $clientMonitorStatus = static function (array $client): string {
                         </select>
                         <button type="submit">Salvar</button>
                       </form>
-                      <details class="manager-ad-account-editor">
+                      <details class="manager-ad-account-editor" <?= $isClientPage && $openClientPanel === 'accounts' ? 'open' : '' ?>>
                         <summary>
                           Contas de anúncios
                           <span><?= trim((string) ($client['meta_ads_account_ids'] ?? '')) !== '' || trim((string) ($client['google_ads_customer_ids'] ?? '')) !== '' ? 'IDs cadastrados' : 'Configurar por cliente' ?></span>
@@ -453,6 +455,7 @@ $clientMonitorStatus = static function (array $client): string {
                         <form method="post" action="save-manager-ad-accounts.php">
                           <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                           <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                          <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="accounts" /><?php endif; ?>
                           <label>
                             Meta Ads account ID
                             <input type="text" name="meta_ads_account_ids" value="<?= htmlspecialchars((string) ($client['meta_ads_account_ids'] ?? '')) ?>" placeholder="Um ou mais IDs, separados por vírgula" maxlength="500" inputmode="numeric" />
@@ -465,7 +468,7 @@ $clientMonitorStatus = static function (array $client): string {
                           <button type="submit">Salvar contas</button>
                         </form>
                       </details>
-                      <details class="manager-ad-schedule-editor">
+                      <details class="manager-ad-schedule-editor" <?= $isClientPage && $openClientPanel === 'schedule' ? 'open' : '' ?>>
                         <summary>
                           Envio automático do relatório
                           <span><?= !empty($client['ads_report_schedule_enabled']) ? 'Ativo' : 'Desativado' ?></span>
@@ -473,6 +476,7 @@ $clientMonitorStatus = static function (array $client): string {
                         <form method="post" action="save-manager-ads-schedule.php">
                           <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                           <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                          <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="schedule" /><?php endif; ?>
                           <label class="manager-ad-schedule-toggle">
                             <input type="checkbox" name="enabled" value="1" <?= !empty($client['ads_report_schedule_enabled']) ? 'checked' : '' ?> />
                             Ativar envio para o gestor vinculado
@@ -513,12 +517,14 @@ $clientMonitorStatus = static function (array $client): string {
                             <form method="post" action="manager-ads-test-send.php">
                               <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                               <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                              <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="reports" /><?php endif; ?>
                               <button class="manager-ad-test-toggle" type="submit" name="action" value="<?= !empty($client['ads_report_test_enabled']) ? 'disable' : 'enable' ?>"><?= !empty($client['ads_report_test_enabled']) ? 'Desativar testes' : 'Ativar testes' ?></button>
                             </form>
                             <?php if (!empty($client['ads_report_test_enabled'])): ?>
                             <form method="post" action="manager-ads-test-send.php">
                               <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                               <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                              <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="reports" /><?php endif; ?>
                               <label for="manager-ads-test-period-<?= $clientId ?>">Período do teste</label>
                               <select id="manager-ads-test-period-<?= $clientId ?>" name="period">
                                 <option value="last7">Últimos 7 dias</option>
@@ -560,6 +566,7 @@ $clientMonitorStatus = static function (array $client): string {
                         <form method="post" action="sync-manager-ads.php">
                           <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(crm_csrf_token()) ?>" />
                           <input type="hidden" name="client_id" value="<?= $clientId ?>" />
+                          <?php if ($isClientPage): ?><input type="hidden" name="return_to_client" value="1" /><input type="hidden" name="return_panel" value="reports" /><?php endif; ?>
                           <label class="visually-hidden" for="manager-ads-period-<?= $clientId ?>">Período do relatório</label>
                           <select id="manager-ads-period-<?= $clientId ?>" name="period">
                             <option value="last7">Últimos 7 dias</option>
@@ -570,7 +577,7 @@ $clientMonitorStatus = static function (array $client): string {
                         </form>
                       <?php endif; ?>
                     </div>
-                    <section class="manager-client-operations" aria-label="Mensagens operacionais de <?= htmlspecialchars((string) $client['name']) ?>">
+                    <section class="manager-client-operations" id="manager-campaign-reports" aria-label="Mensagens operacionais de <?= htmlspecialchars((string) $client['name']) ?>">
                       <header class="manager-client-operations-header">
                         <div class="manager-card-label">Mensagens operacionais</div>
                         <span><?= count($clientCampaignAlerts) ?> alerta<?= count($clientCampaignAlerts) === 1 ? '' : 's' ?> · <?= count($campaignReportsByClient[$clientId] ?? []) ?> relatório<?= count($campaignReportsByClient[$clientId] ?? []) === 1 ? '' : 's' ?></span>
